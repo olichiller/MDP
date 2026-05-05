@@ -1,0 +1,208 @@
+\chapter{Start of the Project}
+\label{chap:project_start}
+
+\section{Meet the team}
+
+Branch Managers BV is a five person robotics consultancy that specializes in creating digital twins in the agriculture sector. Specifically for FloraNova we are developing Wall-Bee  an autonomous mobile platform that builds and maintains a live digital twin of the greenhouse. (LOMMERS)
+
+\begin{figure}
+        \centering
+        \includegraphics[scale=0.08]{Meettheteam.JPG}
+        \caption{Meet the team, from left to right: Elisa, Laurens, Olivier, Luke, Alex.}
+        \label{fig:placeholder}
+    \end{figure}
+
+\vspace{0.5em}
+\noindent
+Elisa Stein will be working on team branding and the problem definition phases, using her background in structuring and scoping projects. She will also contribute to the design, implementation, and testing of subsystems for the mobile manipulator. The focus will be on control strategies such as position and impedance control. In addition, she will work on developing and testing a local obstacle avoidance method to support safe navigation in the green house environment. (STEIN)
+
+\vspace{0.5em}
+\noindent
+Luke Lommers will be responsible for the planning and environment mapping of the greenhouse robot. He brings a strong background in Planning \& Decision making, Computer Vision algorithms and a work ethic on delivering reliable and working results that prioritizes finishing things properly over finishing them quickly. (LOMMERS)
+
+\vspace{0.5em}
+\noindent
+Laurens Toet will contribute to the system integration and overall architecture of the project, with a particular focus on planning and navigation. He will work on integrating the perception pipeline with the robot’s decision-making and control systems, focusing on reliable trajectories the robot can execute.  This includes supporting the design, implementation, and testing of a robust and cohesive solution. (TOET)
+
+\vspace{0.5em}
+\noindent
+Olivier Zandbergen will focus on the classification tasks for the MIRTE robot. Drawing on his background from the Advanced Machine Perception course, he is well-equipped to evaluate candidate approaches and identify the one best suited to the greenhouse setting. He will further lead the team, being the SCRUM-master, doing weekly check-ups and group activities to improve the overall team dynamics. (ZANDBERGEN)
+
+\vspace{0.5em}
+\noindent
+Alexandros Megas will work on the arm control and the gripper movement of the robot. Additionally, he will assist Olivier in the classification work. Lastly, he will research related works and add citations to the paper. (MEGAS)
+
+\section{Ways of working}
+
+The team meets twice a week on Monday and Wednesday morning at 09.00 AM (CET). Communication is primarily done via Whatsapp for coordination and updates. Tasks are distributed based on a team member's chosen role, which is based on their individual strengths and preferences. Progress is recorded by the team members and monitored by the project manager. Then, this progress is discussed every meeting. (STEIN)
+
+\section{Problem definition}
+
+\begin{mdframed}
+The client wants us to investigate a robotic solution to monitor plant conditions, improve consistency and yield, and harvest delicate flowers at the correct moment. This must be done in a large-scale greenhouse environment with dynamic conditions such as plant growth, obstacles, and human activity. The current workflow is limited by labor shortages and is physically demanding and time-intensive for workers, making it difficult to achieve consistent and optimal results at scale. In addition, greenhouse operations face increasing pressure from rising labour and energy costs, requiring more efficient and sustainable production methods. Automation and robotics are therefore seen as key enablers to reduce operational costs, improve resource efficiency, and maintain competitiveness\cite{Loos2024LaborGreenhouseRobots, SANCHEZMOLINA2024108750}.
+\\ \\
+The main challenges are achieving optimal timing, maintaining plant quality, and operating efficiently at scale while guaranteeing safety and transparent interaction between workers and the system. (STEIN)
+\end{mdframed}
+
+
+\section{Proposed solution}
+
+
+
+\begin{mdframed}
+% Our proposed robot solution contains of a robotic arm and a touch interface for humans between the drop-off location and the designated goal location. Whenever the human worker places a new part, the worker can use the touch interface to start the robot arm. This arm will autonomously pick up the part, move it to the goal location, and release it there.
+
+% Robots parts:
+% Omniwheels
+% Improved arm design: Four degrees of freedom, Wrist camera, Gripper
+% Stereocamera: Height, color, add-on: sick / imperfect flowers get filtered out
+% Ultrasound sensors
+% LIDAR sensor: Navigation mapping of environment, global planning edge cases: people can walk around the green house, tool boxes laying around.
+% Safer and more reliable battery
+
+
+
+
+% Software / programming:
+% ROS
+% GIT
+
+
+
+Our proposed robot solution is an autonomous mobile manipulator that inspects tulip beds in the greenhouse. The solution includes building and maintaining a digital twin of plant condition and local growing conditions, and selectively harvests tulips that meet quality criteria. The platform is built on the MIRTE Master mobile manipulator: a four-wheel omnidirectional base for navigation, a four-degree-of-freedom arm with gripper and wrist camera for per-plant inspection and pickup, a forward-facing stereo camera for plant classification, and a 2D LiDAR complemented by short-range ultrasound for safe navigation around dynamic and static obstacles. The robot software runs on ROS and is version-controlled in GitLab.
+
+After initiating the robot from the human-machine interface (HMI), the robot localizes itself in a previously built occupancy map of the greenhouse and plans a tour that visits each tulip bed once. At every bed, the robot identifies individual plants, measures stem height, color and size of the tulip and classifies each tulip as acceptable or imperfect, and writes the result, with timestamp and plant location, to the digital twin. Tulips classified as harvest-ready are picked by the gripper at the correct stem height; imperfect tulips are flagged for operator review. Throughout deployment, the HMI shows live robot pose, current task, battery state, and any faults requiring operator intervention. The operator can pause, resume, or take over by teleoperation at any moment. When battery falls below a configured threshold, the robot autonomously returns to its charging station and resumes the round on the next cycle. (TOET)
+
+% A typical operating cycle is illustrated in Fig.~\ref{fig:scenario}.
+\end{mdframed}
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.3\linewidth]{template/figures/MDPRunningExample-Scenario.pdf}
+%     \caption{Scenario of the proposed solution.}
+%     \label{fig:scenario}
+% \end{figure}
+
+\section{Requirements}
+\label{sec:architecture_functional_requirements}
+
+This section describes the requirements for the robot project and has been split up in to three sub-chapters. Each chapter has its own Table, that describes the mandatory, optional and performance requirements. (LOMMERS)
+
+% In this section, we would like you to describe the requirements for your robot project. 
+% The input for this is your proposed solution and the client's needs. Based on this description, you in Ch. 2 will identify the essential functions that the robot must have to fulfill its purpose in your solution. 
+% This list describes exactly what the robot needs to be able to do, such as moving around or sensing its environment, and how it shall do it, e.g. maximum allowed velocities, positioning accuracy, etc. 
+% We want you to place them into the categories below and briefly describe them using tables~\ref{tab:architecture_mandatory_requirements} to \ref{tab:architecture_performance_requirements}. Make sure to not go into implementation-specific details, e.g., the robot should use YOLO object detectors.
+
+\subsection{Mandatory requirements}
+Several mandatory requirements (MR) are listed in Table\ref{tab:architecture_mandatory_requirements}. These are requirements that the robot cannot work without. In total eight MRs are described. Each MR is provable with one of the performance requirements (PR) that later will be discussed in section \ref{subsec:performance-related-requirements}.
+\begin{table}[h]
+    \centering
+    \begin{tabular}{p{0.1\linewidth}p{0.84\linewidth}}
+    \toprule
+         \textbf{Reference} & \textbf{Short description} \\
+         \midrule
+         MR1 & Create a global occupancy grid map of the greenhouse and simultaneously locally estimates its pose on the grid map.\\
+         MR2 & Safely plan a collision free path from its current pose to any reachable pose inside the greenhouse, while detecting and avoiding previously unseen obstacles. Static unseen obstacles are added to the occupancy grid map.\\
+         MR3 &  Continuously measure plant growth and greenhouse conditions per plant and communicate them to the human-machine interface (HMI), where each measurement is associated with a unique plant identifier.\\
+         MR4 & Make operation transparent to the greenhouse personnel by showing real time robot pose, active task, system state and alerting personnel via visible and audible alert any fault classified as operator intervention.\\
+         MR5 & HMI is readable for non-technical greenhouse personnel to allow for remote supervision and intermittent tele-operated intervention if required. Includes start, stop, pause, reset and velocity control.\\
+         MR6 & The robot measures stem height of each tulip with accuracy under 5mm  using onboard sensors and classify tulips as acceptable or imperfect.\\
+         MR7 & The robot autonomously returns to its charging station before its battery is depleted, reserving sufficient margin to reach the dock from any reachable pose.\\
+         MR8 & Manipulator will correctly "cut"/grasp at correct tulip stem height.\\
+         \bottomrule
+    \end{tabular}
+    \caption{List of mandatory requirements in this project.}
+    \label{tab:architecture_mandatory_requirements}
+\end{table}
+
+\subsection{Optional requirements}
+In addition, multiple optional requirements (OR) are described below in Table\ref{tab:architecture_optional_requirements}. OR are discussed benefits for the client, however are not necessarily related to PR. 
+\begin{table}[h]
+    \centering
+    \begin{tabular}{p{0.1\linewidth}p{0.84\linewidth}}
+    \toprule
+         \textbf{Reference} & \textbf{Short description} \\
+         \midrule
+        % OR1 & Collect imperfect tulips as and reallocate them as 'buiten beentjes'. \\
+         %OR2& Tulip basket that registers when it is full\\
+         %Sound 
+        % OR9 & Automatic sorting \\
+
+        
+         
+         OR1 & Global planner will be as close as possible to the shortest collision free path over all tulip beds, and will create a tour to not revisit a plant bed more than once per inspection cycle. In order to reduce energy usage for better environmental impact. \\
+         OR2 & Robot should detect nearby personnel and know how to move around or stop for people.\\
+         OR3 & Voice commands for humans (including alarm to alert humans, multi-language handling for greenhouse personnel)\\
+         OR4 & Decentralized communication for multi-robot deployment in large greenhouse facilities, each robot should know other moving agents within its surroundings\\
+         OR5 & Classification will include anomalies such as diseases, deviations, defects or insects and alert humans when classified as imperfect.\\
+         \bottomrule
+    \end{tabular}
+    \caption{List of optional requirements in this project.}
+    \label{tab:architecture_optional_requirements}
+\end{table}
+% Physiological / Growth defects:
+
+% Blind bulbs — stem grows but no flower develops; caused by insufficient cold treatment or heat stress
+% Topple — stem collapses near the base due to calcium deficiency or weak cell walls
+% Stem elongation variation — inconsistent stem height due to temperature gradients in greenhouse
+% Split stems — longitudinal cracking under rapid growth conditions
+
+% Flower defects:
+
+% Broken tulips — mosaic color patterns caused by Tulip Breaking Virus (TBV); historically prized, now a disease concern
+% Petal drop / shattering — premature petal loss from ethylene exposure or mechanical stress
+% Malformed buds — asymmetric or fused petals from temperature stress during bud formation
+% Fasciation — flattened, fused stems producing abnormal flower heads
+
+% Leaf/stem defects:
+
+% Leaf scorch — brown leaf tips from fluoride toxicity or low humidity
+% Bent neck — stem curves just below the bud, often post-harvest
+% Fire (Botrytis tulipae) — fungal lesions causing brown spots on leaves and petals; most destructive greenhouse disease
+
+% Bulb defects:
+
+% Augustaziekte — bacterial soft rot in bulb
+% Fusarium basal rot — fungal rot at bulb base
+\subsection{Performance-related requirements}
+\label{subsec:performance-related-requirements}
+Each MR needs to be evaluated and can be quantified. In total five PR are listed in Table\ref{tab:architecture_performance_requirements}. In addition, each PR is shortly motivated.
+
+\newpage
+\begin{table}[h]
+    \centering
+    \begin{tabular}{p{0.08\linewidth}p{0.32\linewidth}p{0.5\linewidth}}
+    \toprule
+         \textbf{Reference} & \textbf{Short description} & \textbf{Motivation}\\
+         \midrule
+         PR1 & Plant position is localized to $\leq$ 10 cm RMS relative to the map  & Required to match repeat measurements of the same plant across visits for growth tracking.\\
+         PR2 & Base linear velocity does not exceed 1 m/s during autonomous operation.  & Safety regulation in human-shared narrow aisles; approximates human walking pace.\\
+         PR3 & Mapping and local pose estimation will have an error of $\leq$ 5cm RMSE relative to the ground truth. & Without good pose estimation, positional drift will negatively impact precision for other components such as gripper position and calculating tulip stem height and location.\\
+         PR4 & HMI round-trip latency (operator input → robot command → feedback) $\leq$ 500 ms  & Teleoperated intervention requires responsive feedback, and should be realistically close to human reaction speed; from 500 ms causes operator over-correction.\\
+         PR5 & Plant height estimation should aim for ≤ 5 mm accuracy under controlled conditions.& Tulips are easily damaged or bruised by wrongly handling the stems. Accuracy is at most important to reduce amount of damaged tulips.\\
+         \bottomrule
+    \end{tabular}
+    \caption{List of performance related requirements in this project.}
+    \label{tab:architecture_performance_requirements}
+\end{table}
+
+
+\section{Project plan}
+
+The Gantt chart in Figure~\ref{fig:gantt} shows our project planning across the four MDP phases. Phase 1 is reserved for organising the team, defining the problem and scoping the requirements. In Phase 2, we collectively work on the system architecture, building on the requirements and overall scope established in week 1. We aim to complete this by the end of week 2, which we will also use to assemble the MIRTE robot and get it running, so that actual coding can start in week 3.
+
+\vspace{0.5em}
+\noindent
+From Phase 3 onwards, the technical work is split across the team according to discipline. Olivier will start immediately on the classification subsystem. Alex first works on the arm movement of the robot, after which he joins Olivier on the classification work. Elisa takes ownership of the manipulation subsystem, while Luke and Laurens work together on navigation and control of the robot body. The integration of these subsystems and the hardware bring-up are scheduled for the second half of Phase 3, leaving Phase 4 for tuning, validation, and finalising the report and demo.
+
+\vspace{0.5em}
+\noindent
+We have furthermore decided to work with SCRUM for our project management. For this, we will do a brief review on the past week at every start of the week. Seeing where we are at, what we want to change and what we want to get done for the following week. Olivier will be the SCRUM-Master as it is something which he also wants to work on within his goals, relating to group cohesion. (ZANDBERGEN)
+
+\section{AI use}
+
+We have used AI for restructuring and formatting of the texts as well as referencing the sources.
+
+
+
+
+

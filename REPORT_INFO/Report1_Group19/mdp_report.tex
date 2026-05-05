@@ -1,0 +1,49 @@
+\documentclass[whitelogo]{template/TUD-report2020}
+% Document copyright by Robust Robot Systems (R2S), Department of Cognitive Robotics, TU Delft; 2026.
+
+
+\usepackage{biblatex}
+\addbibresource{report.bib}
+
+\usepackage{changes}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage{mdframed}
+
+\newcommand{\notes}[1]{\textcolor{tudelft-dark-blue}{\emph{#1}}}
+\newcommand{\client}{Flora Nova\xspace}
+
+\begin{document}
+
+%% Use Roman numerals for the page numbers of the title pages and table of
+\frontmatter
+
+
+\title[tudelft-white]{Wall-Bee}
+\subtitle[tudelft-black]{Autonomous mobile platform for digital-twin monitoring and selective harvesting in tulip greenhouses}
+\author[tudelft-white]{{A.\ Elisa Stein, B.\ Luke Lommers, C.\ Alexandros Megas, L.\ Toet, O.\ Zandbergen}}
+
+\input{template/settings}
+
+\input{content/1_abstract}
+\input{content/2_team_project}
+\input{content/3_functional_architecture}
+\input{content/4_robot_software}
+\input{content/5_validation}
+\input{content/6_conclusions}
+\input{content/7_postface}
+\input{content/8_appendix}
+
+%% Use letters for the chapter numbers of the appendices.
+\appendix
+
+
+
+% Use the IEEE Tran BibTex style
+% More information here: https://ctan.org/tex-archive/macros/latex/contrib/IEEEtran/bibtex/?lang=en
+\printbibliography
+
+\end{document}
+

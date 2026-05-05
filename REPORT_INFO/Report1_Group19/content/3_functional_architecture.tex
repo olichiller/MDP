@@ -1,0 +1,85 @@
+\chapter{Functional Architecture}
+\label{chap:architecture}
+
+%\notes{Congratulations on your project idea! Now that you have a vision and plan for your project, it is time to introduce the reader to the \textbf{functional architecture you have designed}. The content in the following sections will be based on what you have learned during the system's engineering session of the MDP. 
+%You will start by defining the functions of your system to fulfill your requirements, then specify how the functions interface with each other, and finally present the functional flow of your system. This chapter should be 4 to 5 pages long and not more. Please indicate who wrote which paragraph by finishing your paragraph with: ``(LAST\_NAME)''. Minor syntactic mistakes that do not impede understanding will not be penalized}
+
+
+
+% \section{Block diagram}
+% \notes{Given that you have define the requirements of your project, you can now start to sketch the required components. Therefore, we would like you to add a block diagram in Fig.~\ref{fig:architecture_block_diagram} which is a visual representation of your system using simple shapes called "blocks" to represent different components, e.g., an object detector or a trajectory planner, and lines or arrows between the blocks to show how they are connected or interact with each other. You can see your block diagram as a kind of map that helps the reader understand how different parts of your system work together to make your robot function properly. After you have added your block diagram, we would like you to briefly describe the functionality of each block.}
+% \begin{figure}[h]
+%     \centering
+%     \includegraphics[width=0.9\linewidth]{example-image-a}
+%     \caption{Block diagram of the proposed robotic system.}
+%     \label{fig:architecture_block_diagram}
+% \end{figure}
+
+\section{Functional hierarchy}
+\label{sec:functional_hierarchy}
+\notes{Some of the functions your robot needs to implement can be better conceptualized as aggregating other, simpler, functions. For example, to be able to navigate an environment, your robot may need to localize itself, create a global trajectory to the target destination, and follow that trajectory while avoiding obstacles. Break down your functional requirements into a (shallow, two levels maximum) hierarchy of functions that your software will implement. Again, follow the method presented in \cite{Fernandez-2019}, mainly chapter 4 and the robotic example in chapter 9. Further explanations about the Functional architecture can be found in chapter 5.
+Present your Functional hierarchy using a SysML block definition diagram as the book recommends, see example in Fig.~\ref{fig:functional_hierarchy}. Make sure to follow the SysML syntax; otherwise, we must deduct points.}
+
+\notes{Supplement the diagram with a \textbf{brief tabular description of what each functions performs} (use Tab.~\ref{tab:function_descriptions}), and what requirement(s) it is related to. Clearly identify your functions with IDs, and use them through this entire document when referring to them, same as for the requirements. Make sure to not go into implementation-specific details. Rather focus on the high level function. }
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.9\linewidth]{template/figures/MDPRunningExample-FunctionalHierarchy.pdf}
+    \caption{Functional hierarchy of our running example.}
+    \label{fig:functional_hierarchy}
+\end{figure}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{p{0.05\linewidth}p{0.2\linewidth}p{0.6\linewidth}p{0.05\linewidth}}
+    \toprule
+    \textbf{F} & \textbf{Name} & \textbf{Description}&\textbf{Reqs.}\\\midrule
+         F1 & Test & \\
+         \ldots & \ldots & \ldots \\\bottomrule
+    \end{tabular}
+    \caption{Brief description of functions.}
+    \label{tab:function_descriptions}
+\end{table}
+
+\section{N square chart of your system}
+\notes{After describing the functions of your system in the functional hierarchy in Sec.~\ref{sec:functional_hierarchy}, it is time to describe how the functions interface with each other.
+To this end, we use the N square or $N^2$ chart, see Fig.~\ref{fig:architecture_n_square}.
+This chart provides readers with tabular representation to describe  what inputs and outputs a function has and to which function it provides outputs. 
+In addition, this chart also shows how your functions interface with the overall system, e.g., the robot or other external elements.
+You can find more about the N square chart in \cite{Fernandez-2019}, chapter 4, and in the robotics example in chapter 9.
+Please use the functions you have described in the previous section and create an N square chart for your system. Remember that you do not reflect in the N square chart all functions in all levels of your hierarchy, but typically chose one level, or maybe include sub-functions instead of the parent function if relevant (see example in Figure\ref{fig:architecture_n_square}). Remember, the N square chart needs to be consistent with your functional hierarchy.}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.75\linewidth]{template/figures/MDPRunningExample-N2.pdf}
+    \caption{(Incomplete) N square chart of the running example.}
+    \label{fig:architecture_n_square}
+\end{figure}
+
+\section{Functional Flow of your system}
+\label{sec:architecture_syste_flow}
+\notes{Finally, we want you to describe the activity flow of your system. This is basically a more technical specification of the description of your main operational scenario, in which now you indicate how that sequence of operation is realized in terms of the execution of functions in your system.
+You should create a \textbf{SysML activity diagram }(see example in Fig.~\ref{fig:architecture_flow_diagram}). It should be a visual representation of the  flow of actions (that is executions of functions) in the main operational scenario of your system, using SysML syntax.
+This diagram does not represent the logic that you implement in your software to solve the robot mission, but the specification of how the robot's functions should respond to a representative set of interactions during operation.
+}
+\notes{
+For simplicity, the diagram should only show the flow of control, that is which function is executed when, and not the data flow between the functions. This will be modelled in a separate diagram in the next chapter.
+It will guide readers through the steps needed to achieve the goal.
+}
+\notes{Again, follow the guidelines in \cite{Fernandez-2019}, chapters 4 and 9. Remember, the functional flow of your system should be consistent with your functional hierarchy and N Square chart.}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{template/figures/MDPRunningExample-FunctionalFlow.pdf}
+    \caption{(Incomplete) Flow diagram of the proposed robotic system from the running example.}
+    \label{fig:architecture_flow_diagram}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,64 @@
+\chapter{Description of the Robot Software}
+\label{chap:software}
+
+\notes{Awesome, we now have a clear view of \textbf{what} your system needs to do! The reader is now ready to hear \textbf{how} you have implemented it using the Robot Operating System (ROS) for your Mirte Master. This chapter should be 3 to 4 pages long and not more. Please indicate who wrote which paragraph by finishing your paragraph with: ``(LAST\_NAME)''. Minor syntactic mistakes that do not impede understanding will not be penalized.}
+
+
+\section{Nodes Overview}
+
+\notes{Let's first start by providing an overview of your system's \textbf{physical architecture}, that is, the main building blocks and how they connect, which in MDP means \textbf{ROS nodes} and \textbf{communication mechanisms} between them. Motivate your choice of nodes given your functional descriptions in Chapter~\ref{chap:architecture}.  You may use existing open-source packages as long as you justify your choice.
+However, many nodes you will need to develop yourselves (probably between 4 and 10).
+To report the Node Overview, you shall \textbf{include in this section two diagrams}: \textbf{1) a SysML Internal Block Diagram}, labeling the main data flows in the connections between nodes (see Chapter 9, page 163, Figure 9.17 in \cite{Fernandez-2019} for an example), and \textbf{2) an updated version of your functional flow diagram from Ch. 2}, including any modification resulting from revising and improving your design, and, very importantly, \textbf{including swimlanes to indicate the allocation of functions to your ROS nodes}.
+}
+
+\notes{Tip: the ROS node graph (obtained using the ROS rqt tool) can give you visual information about your system. This graph shows running ROS nodes and topics between them (excluding ROS services that are equally important for your system). This graph is useful for designing and troubleshooting your robot software in ROS, but not a good way to report the physical architecture of your system.
+}
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{template/figures/MDPRunningExample-IBD.pdf}
+    \caption{SysML Internal Block Diagram presenting how the ROS nodes in our running example system are connected with each other.}
+    \label{fig:software_node_graph}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{template/figures/MDPRunningExample-SwimLanes.pdf}
+    \caption{Updated functional flow of our running example system with swim lanes.}
+    \label{fig:software_swim_lanes}
+\end{figure}
+
+\section{Design choices}
+\notes{After the previous the previous high-level overview of the nodes in your system, in this section you need to report your main design decisions in terms of the requirements they address.
+\textbf{For every function in your functional allocation diagram in the previous section}, justify why you chose to allocate it to the ROS node that you did.
+For example, justify why you decided to use a certain ROS package available for the node to which you allocate a function to follow a trajectory, instead of a similar package, or developing your own package.
+You need to \textbf{explain important additional  choices}, e.g. for configuring node's parameters values, in terms of which requirements are addressed. For example, you may decide on a certain value for a maximum velocity parameter because of one of your safety requirements. }
+
+\notes{Provide these justifications formatted in a way that they are easy to read, \textbf{which node or piece of code is involved}, \textbf{and what requirement(s) they fulfill}, for example, by using one or more lists, or table(s), using short identifications and links to your requirements.}
+
+
+
+
+
+% After the reader got a high-level overview of the nodes in your system, you should now zoom in and describe each node in more detail. To this end, you should describe the node's inputs, outputs, algorithmic flow from inputs to outputs, and potential dependencies. Please use the subsection template example below for each of your nodes.
+
+% \subsection{Awesome square node}
+% \notes{This node computes squares of real numbers provided as input to the node. It is the central component in the fantastic optimization-based planner. The node can be called via topic or action callback.} 
+% \paragraph{Inputs:} 
+% \notes{\begin{enumerate}
+%     \item Real number x provided via ROS message type \emph{std\_msgs/Float32} via topic \emph{/utils/number}
+% \end{enumerate}}
+% \paragraph{Outputs:}
+% \notes{\begin{enumerate}
+%     \item Real number y provided as ROS message type ``std\_msgs/Float32'' via topic \emph{/utils/squared}
+% \end{enumerate}}
+% \paragraph{Algorithmic steps:}
+% \notes{This node takes each real number provided and squares it using the numpy function \emph{numpy.square(x)}. The resulting number is returned by the node.}
+% \paragraph{Dependencies:}
+% \notes{\begin{enumerate}
+%     \item numpy in version 1.26.0
+% \end{enumerate}}
+
+% \section{Other design choices}
+% \notes{In this section, you can mention other design choices that are elementary in your robot software design and haven't been covered in the previous sections yet.}

@@ -1,0 +1,20 @@
+# Hooks
+
+Place event-driven automation here (pre/post tool-use scripts referenced from `.claude/settings.json` `hooks`).
+
+Hooks are shell commands executed by the Claude Code harness — not by the model — so they're how you enforce automated behaviors that must run "every time X happens" (e.g. format-on-save, block dangerous commands, log tool calls).
+
+## How to add a hook
+
+1. Add a script here (e.g. `pre-commit.sh`).
+2. Reference it from `.claude/settings.json` under `hooks`. Example:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": ".claude/hooks/pre-bash.sh" }] }
+    ]
+  }
+}
+```

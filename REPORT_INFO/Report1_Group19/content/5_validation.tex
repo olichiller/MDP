@@ -1,0 +1,41 @@
+\chapter{Validation of the Robotic Solution}
+\label{chap:validation}
+
+\notes{The long awaited moment is finally there! The reader is looking forward to reading \textbf{how well your robot performs} and whether it fulfills its \textbf{intended functionalities}. The tests in this chapter validate your implemented functions but also tie back to your requirements from chapter 1 (mandatory, optional, and performance-related). This chapter should be maximum 5 pages long and not more. Please indicate who wrote which paragraph by finishing your paragraph with: ``(LAST\_NAME)''. }
+
+\section{Test procedures}
+\notes{Describe how you have tested your robot. For each major component of your robot system, please summarize the test scenarios you used to validate its performance. For brevity, describe at maximum 8 tests. For each scenario, include the following in 2–4 sentences: 
+\begin{itemize}
+    \item Which function did you test (e.g., motion planning)?
+    \item How did you test it (describe the scenario briefly for reproducibility)?
+    \item What were you checking for (e.g., accuracy, stability, sequence execution, robustness)?
+    \item A key result or insight (e.g., passed all tests, failed in edge cases, needed tuning)
+\end{itemize}
+Keep it concise and focused, as if you were documenting it for a handover to an engineering team.
+Advice: add a picture of your validation scenario and make use of both, simulation and real hardware experiments. 
+For each test, you should add a new subsection here. Summarize the tests in the Tab.~\ref{tab:validation_test_overview} below and specify the function of your system that you test.}
+\begin{table}[h]
+    \centering
+    \begin{tabular}{p{0.1\linewidth}p{0.65\linewidth}p{0.15\linewidth}}
+    \toprule
+         \textbf{Reference} & \textbf{Short description} & \textbf{Function}\\
+         \midrule
+         T1 & First optional requirement  & F1\\
+         \ldots & \ldots  & \ldots\\
+         T8 & Eighth optional requirement  & F4\\
+         \bottomrule
+    \end{tabular}
+    \caption{List of conducted tests in this project.}
+    \label{tab:validation_test_overview}
+\end{table}
+
+\subsection{(EXAMPLE) Test T1: Startup of the robot}
+\notes{Tested the startup sequence, function F1, by booting the robot in the demo area. Verified that all sequence states executed correctly and that the robot moved into the initial joint configuration. The test passed.}
+
+\section{Software changes}
+\notes{Based on your overall test results, what major changes did you make to your system or software? Did these changes improve the robot's performance and test results? Did you add new tests? If you did not make changes, motivate why no changes are necessary and evaluate whether your test strategy is sufficient.}
+
+
+\section{Validation results}
+\notes{Given your validation tests of the robot, did the robot meet all your requirements? What are your conclusions about your proposed solution for the client's problem? What results did you obtain for your project? What was the performance of your robot?  Refer back to the individual tests you described in the previous section using the reference numbers from Tab.~\ref{tab:validation_test_overview}. }
+

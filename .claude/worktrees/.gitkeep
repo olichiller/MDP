@@ -1,0 +1,7 @@
+# Worktrees
+
+Optional folder for worktree-specific configs or notes. Use this when you maintain multiple git worktrees for parallel features and want each to carry its own scratch context, todo list, or local instructions that shouldn't pollute the shared `.claude/` config.
+
+Typical contents:
+- `feature-x/notes.md` — context for the `feature-x` worktree
+- `feature-x/CLAUDE.local.md` — worktree-scoped personal overrides

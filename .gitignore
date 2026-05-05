@@ -1,0 +1,39 @@
+# Personal Claude Code overrides — never commit
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Local env files
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Dependencies / build output
+node_modules/
+dist/
+build/
+coverage/
+
+# LaTeX build output
+*.aux
+*.log
+*.bbl
+*.bcf
+*.run.xml
+*.toc
+*.out
+*.synctex.gz
+_minted-*/
+*.fls
+*.fdb_latexmk
+
+# Overleaf zip scratch
+.sync/
+
+# Claude logs (transient)
+.claude/logs/
